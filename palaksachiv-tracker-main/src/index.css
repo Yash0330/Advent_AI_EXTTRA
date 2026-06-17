@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 40% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 13%;
+
+    --primary: 220 70% 22%;
+    --primary-foreground: 45 100% 96%;
+
+    --secondary: 220 25% 92%;
+    --secondary-foreground: 220 40% 18%;
+
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 15% 46%;
+
+    --accent: 42 92% 50%;
+    --accent-foreground: 220 70% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 220 70% 22%;
+
+    --radius: 0.625rem;
+
+    /* Custom tokens */
+    --gov-navy: 220 70% 22%;
+    --gov-navy-light: 220 55% 35%;
+    --gov-gold: 42 92% 50%;
+    --gov-gold-light: 42 85% 65%;
+    --gov-success: 152 60% 40%;
+    --gov-success-light: 152 50% 92%;
+    --gov-warning: 38 92% 50%;
+    --gov-warning-light: 38 85% 92%;
+    --gov-danger: 0 72% 51%;
+    --gov-danger-light: 0 65% 94%;
+    --gov-info: 210 80% 52%;
+    --gov-info-light: 210 70% 94%;
+    --gov-teal: 174 60% 40%;
+    --gov-orange: 24 85% 55%;
+
+    /* Status colors */
+    --status-not-started: 220 10% 60%;
+    --status-in-progress: 210 80% 52%;
+    --status-on-track: 152 60% 40%;
+    --status-at-risk: 38 92% 50%;
+    --status-overdue: 0 72% 51%;
+    --status-partial: 24 85% 55%;
+    --status-pending-closure: 174 60% 40%;
+    --status-closed: 152 70% 30%;
+    --status-escalated: 0 80% 35%;
+    --status-critical: 0 90% 45%;
+
+    --sidebar-background: 220 70% 18%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: 42 92% 50%;
+    --sidebar-primary-foreground: 220 70% 15%;
+    --sidebar-accent: 220 60% 28%;
+    --sidebar-accent-foreground: 220 20% 95%;
+    --sidebar-border: 220 55% 25%;
+    --sidebar-ring: 42 92% 50%;
+
+    /* Gradients */
+    --gradient-navy: linear-gradient(135deg, hsl(220 70% 22%), hsl(220 55% 32%));
+    --gradient-gold: linear-gradient(135deg, hsl(42 92% 50%), hsl(42 85% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 18%) 0%, hsl(220 55% 28%) 50%, hsl(220 70% 22%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 20% 98%) 100%);
+
+    --shadow-card: 0 1px 3px hsl(220 40% 13% / 0.06), 0 1px 2px hsl(220 40% 13% / 0.04);
+    --shadow-elevated: 0 4px 12px hsl(220 40% 13% / 0.08), 0 2px 4px hsl(220 40% 13% / 0.04);
+    --shadow-nav: 0 2px 8px hsl(220 40% 13% / 0.06);
+
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 220 15% 90%;
+    --card: 220 30% 12%;
+    --card-foreground: 220 15% 90%;
+    --popover: 220 30% 12%;
+    --popover-foreground: 220 15% 90%;
+    --primary: 42 92% 50%;
+    --primary-foreground: 220 70% 15%;
+    --secondary: 220 25% 18%;
+    --secondary-foreground: 220 15% 85%;
+    --muted: 220 20% 16%;
+    --muted-foreground: 220 15% 55%;
+    --accent: 42 80% 45%;
+    --accent-foreground: 220 70% 10%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 42 92% 50%;
+    --sidebar-background: 220 35% 10%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 42 92% 50%;
+    --sidebar-primary-foreground: 220 70% 10%;
+    --sidebar-accent: 220 30% 16%;
+    --sidebar-accent-foreground: 220 15% 90%;
+    --sidebar-border: 220 25% 16%;
+    --sidebar-ring: 42 92% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .gov-card {
+    @apply bg-card rounded-lg border border-border p-6;
+    box-shadow: var(--shadow-card);
+  }
+
+  .gov-card-elevated {
+    @apply bg-card rounded-lg border border-border p-6;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .gov-stat-card {
+    @apply bg-card rounded-lg border border-border p-5 transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .gov-stat-card:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-1px);
+  }
+
+  .gov-hero-section {
+    background: var(--gradient-hero);
+  }
+
+  .gov-badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .gov-table-header {
+    @apply bg-muted/50 text-muted-foreground text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .gov-nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150;
+  }
+
+  .gov-section-title {
+    @apply text-lg font-bold text-foreground tracking-tight;
+    font-family: var(--font-display);
+  }
+
+  .gov-gradient-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
